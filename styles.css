@@ -75,7 +75,7 @@ a:hover { color: var(--accent-dk); border-bottom-color: var(--accent-dk); }
   font-size: 1rem;
   letter-spacing: .005em;
 }
-.nav__links a { color: var(--ink-soft); border: none; }
+.nav__links a { color: var(--ink-soft); border: none; white-space: nowrap; }
 .nav__links a:hover { color: var(--accent); }
 
 /* -------- layout scaffold -------- */
@@ -304,6 +304,16 @@ a.profile__row:hover svg { color: var(--accent); }
 .teaching__role { display: block; font-weight: 500; }
 .teaching__where { display: block; color: var(--ink-soft); font-size: .98rem; }
 
+/* -------- off-topic -------- */
+.thumb { display: block; max-width: 34rem; margin-top: 1.75rem; border: none; }
+.thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
 /* -------- contact -------- */
 .contact { margin: 0; line-height: 1.8; }
 
@@ -417,8 +427,13 @@ main.wide { max-width: 58rem; }
   .profile__row { padding: .2rem 0; }
 }
 
-/* small phones: tighten the nav spacing so all four links fit beside the
-   (wrapping) name, rather than dropping any item */
+/* small phones: tighten the nav spacing so all five links fit beside the
+   monogram, rather than dropping any item */
 @media (max-width: 420px) {
-  .nav__links { gap: .75rem; }
+  .nav__inner { gap: .6rem; }
+  .nav__links { gap: .55rem; font-size: .87rem; }
+}
+@media (max-width: 350px) {
+  .nav__inner { gap: .5rem; }
+  .nav__links { gap: .4rem; font-size: .77rem; }
 }
