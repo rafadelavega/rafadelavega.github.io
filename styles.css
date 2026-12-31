@@ -271,26 +271,20 @@ a.profile__row:hover svg { color: var(--accent); }
   padding: 0;
 }
 .pubs li {
+  padding: .5rem 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.pubs__body strong { font-weight: 600; }
+/* teaching modules: numbered in the body serif ("1.") */
+.pubs--numbered li {
   display: grid;
   grid-template-columns: 3.5rem 1fr;
   gap: 0 1rem;
   padding: .3rem 0;
-  font-size: 1rem;
-  line-height: 1.4;
 }
-.pubs__year {
-  font-family: var(--mono);
-  font-size: .82rem;
+.pubs__num {
   color: var(--ink-faint);
-  padding-top: .18rem;
-  font-variant-numeric: tabular-nums;
-}
-.pubs__body strong { font-weight: 600; }
-/* teaching modules: numbered in the body serif ("1.") rather than the mono kicker */
-.pubs--numbered .pubs__year {
-  font-family: var(--serif);
-  font-size: 1rem;
-  padding-top: 0;
   font-variant-numeric: oldstyle-nums;
 }
 
@@ -305,7 +299,7 @@ a.profile__row:hover svg { color: var(--accent); }
 .teaching__where { display: block; color: var(--ink-soft); font-size: .98rem; }
 
 /* -------- off-topic -------- */
-.thumb { display: block; max-width: 34rem; margin-top: 1.75rem; border: none; }
+.thumb { display: block; max-width: 34rem; margin: 1.75rem auto 0; border: none; }
 .thumb img {
   display: block;
   width: 100%;
@@ -380,10 +374,11 @@ main.wide { max-width: 58rem; }
   .about { column-gap: 1.75rem; grid-template-columns: 160px 1fr; }
   .profile { width: 160px; }
   .profile__photo { width: 160px; height: 196px; }
-  /* drop the year kicker entirely on mobile (every citation already names its
-     year inline) and give the entries more vertical breathing room */
-  .pubs li { grid-template-columns: 1fr; padding: .7rem 0; }
-  .pubs__year { display: none; }
+  /* drop the module numbers on mobile and give the entries more vertical
+     breathing room */
+  .pubs li { padding: .7rem 0; }
+  .pubs--numbered li { grid-template-columns: 1fr; }
+  .pubs__num { display: none; }
 }
 
 /* on truly narrow screens: name on top, photo centered beneath it, then the
